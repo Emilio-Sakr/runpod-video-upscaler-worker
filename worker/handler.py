@@ -130,7 +130,7 @@ def process_voice(src, stream, mode, work):
     cmds = [["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", str(src), "-map", f"0:{stream['index']}",
              "-af", "aresample=async=1:first_pts=0"] + fmt + [str(wav)]]
     if mode == "clean":
-        cmds.append(["deep-filter", "--compensate-delay", "--out-dir", str(out_dir), str(wav)])
+        cmds.append(["deep-filter", "--compensate-delay", "--output-dir", str(out_dir), str(wav)])
     else:
         cmds.append([RESEMBLE, str(in_dir), str(out_dir), "--device", "cuda"])
     for cmd in cmds:
