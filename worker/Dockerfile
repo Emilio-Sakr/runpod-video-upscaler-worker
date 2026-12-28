@@ -32,5 +32,10 @@ RUN python -m pip install --no-cache-dir --break-system-packages uv \
  && /opt/enhance/bin/resemble-enhance /tmp/v/in /tmp/v/out --device cpu \
  && test -f /tmp/v/out/a.wav && rm -rf /tmp/v
 
+# TensorRT runs the same Real-ESRGAN weights faster. The handler checks its output against PyTorch
+# and uses PyTorch when it differs, so this layer can only change speed.
+RUN python -m pip install --no-cache-dir --break-system-packages tensorrt-cu13==11.5.0.63 onnx onnxscript \
+ && python -c "import torch, tensorrt, onnx; print('tensorrt', tensorrt.__version__, 'torch', torch.__version__); assert torch.version.cuda"
+
 COPY handler.py /handler.py
 CMD ["python", "-u", "/handler.py"]
